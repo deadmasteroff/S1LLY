@@ -1,0 +1,34 @@
+s1lly v1.5.7 - Gorilla Tag mod menu (public release)
+=========================================================
+
+WHAT IS THIS?
+s1lly is a BepInEx mod menu for Gorilla Tag, purple and white.
+29 mods: 17 Movement + 12 Visual. Press Y (left controller) or
+F1 to toggle the menu. In VR the menu is on your left hand and
+your right hand has a small white circle to press buttons with.
+On desktop / WalkSim, a little white arrow follows your mouse -
+press Esc to unlock the mouse, then left-click a button.
+
+FILES IN THIS FOLDER (build them together, do not mix with other projects):
+  Plugin.cs, Gui.cs, Mods.cs, ModLogic.cs, Movement.cs, Visual.cs
+  S1LLYMenu.csproj, README.md
+
+HOW TO BUILD (Visual Studio, Windows):
+  1. Put all 8 files in ONE clean folder, e.g. Documents\S1LLYMenu
+     (do NOT build from Downloads - it causes missing-file errors)
+  2. Open S1LLYMenu.csproj from that folder
+  3. If your Gorilla Tag is not on Steam, edit the <GameDir> line
+     in S1LLYMenu.csproj to your real game folder
+  4. Build > Rebuild, delete bin/obj if you get errors, rebuild again
+  5. Copy ONLY bin\Debug\s1lly.dll to Gorilla Tag\BepInEx\plugins
+     (game closed when you copy it - do NOT copy .deps.json or .pdb)
+  6. Launch Gorilla Tag, join a Modded Casual lobby, press Y / F1
+
+REQUIREMENTS:
+  - Gorilla Tag on PC, BepInEx 5.4.x, Utilla (for Modded lobbies)
+  - WalkSimulator is optional, for playing without a VR headset
+
+USE IT IN MODDED LOBBIES ONLY. Do not use mods in normal public
+lobbies - you can get banned. Use at your own risk.
+
+Made by Mark, with Muse. Version 1.5.7, Dec 10 2026.

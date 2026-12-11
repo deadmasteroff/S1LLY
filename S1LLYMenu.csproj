@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- UnityEngine.CoreModule needs netstandard 2.1, NOT 2.0 -->
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>s1lly</AssemblyName>
+    <RootNamespace>S1LLYMenu</RootNamespace>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!--
+      *** EDIT THIS ONE LINE ONLY if your game is not on Steam ***
+      It must point at the folder that contains "Gorilla Tag_Data".
+      Examples:
+        Steam:  C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag
+        Oculus: C:\Program Files\Oculus\Software\Software\another-axiom-gorilla-tag
+      All HintPaths below are built from this one value.
+    -->
+    <GameDir>C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag</GameDir>
+
+    <!-- Only compile these 6 files, even if Plugin (1).cs etc. are in the folder.
+         This stops the duplicate-file errors coming back.
+         Do NOT add the old 121-mod s1lly files, Template.cs, or a (1) copy here. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+        <Compile Include="Plugin.cs" />
+    <Compile Include="Gui.cs" />
+    <Compile Include="Mods.cs" />
+    <Compile Include="ModLogic.cs" />
+    <Compile Include="Movement.cs" />
+    <Compile Include="Visual.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)\Gorilla Tag_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)\Gorilla Tag_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- TextMesh / Font / TextAnchor live here -->
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(GameDir)\Gorilla Tag_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- XRNode / InputDevices / CommonUsages live here -->
+    <Reference Include="UnityEngine.XRModule">
+      <HintPath>$(GameDir)\Gorilla Tag_Data\Managed\UnityEngine.XRModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- v1.5.1: InputLegacyModule REMOVED - Gorilla Tag uses Input System
+         only, and UnityEngine.Input.GetKeyDown throws InvalidOperationException.
+         F1 is read from Unity.InputSystem.Keyboard instead. -->
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(GameDir)\Gorilla Tag_Data\Managed\Unity.InputSystem.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(GameDir)\Gorilla Tag_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)\Gorilla Tag_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
